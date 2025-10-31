@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skills - Luthfan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="Beranda.html" class="nav-item">HOME</a>
+    <a href="ABOUTME.html" class="nav-item">ABOUT ME</a>
+    <a href="SKILS.html" class="nav-item active">SKILLS</a>
+    <a href="CERTIFICATE.html" class="nav-item">CERTIFICATE</a>
+    <a href="CONTACT.html" class="nav-item">CONTACT</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <!-- JUDUL -->
+    <section class="skills-header">
+      <h2>Technical Skills</h2>
+      <p>Berikut adalah keterampilan teknis yang saya kuasai dalam bidang jaringan dan IT:</p>
+    </section>
+
+    <!-- KOTAK LOGO -->
+    <section class="skill-cards">
+      <!-- MikroTik -->
+      <div class="skill-card" data-skill="mikrotik">
+        <img src="img/mkrtik.jpg" alt="MikroTik" class="skill-icon">
+        <h3>MikroTik</h3>
+        <div class="skill-details">
+          <p>• Akses MikroTik (Winbox, Webfig & SSH)</p>
+          <p>• Service & Port Management</p>
+          <p>• Routing (Static & Default Route)</p>
+          <p>• Bandwidth Management (Simple Queue & PCQ)</p>
+          <p>• Firewall (Filter, NAT & Site Blocking)</p>
+          <p>• Hotspot Configuration</p>
+        </div>
+      </div>
+
+      <!-- Debian Linux -->
+      <div class="skill-card" data-skill="debian">
+  <img src="img/deb.jpg" alt="Debian Linux" class="skill-icon">
+  <h3>Debian Linux</h3>
+  <div class="skill-details">
+    <p>• Terminal & File Management</p>
+    <p>• User & Permission Control</p>
+    <p>• SSH, DHCP, DNS Setup</p>
+    <p>• NFS & Samba Sharing</p>
+    <p>• Web Server (Apache/Nginx)</p>
+    <p>• Database & WordPress</p>
+    <p>• Monitoring (Cacti)</p>
+  </div>
+      </div>
+
+      <!-- Windows -->
+      <div class="skill-card" data-skill="windows">
+        <img src="img/win.jpg" alt="Windows" class="skill-icon">
+        <h3>Windows</h3>
+        <div class="skill-details">
+          <p>• Instalasi & Windows Server</p>
+          <p>• DNS, DHCP, File Sharing</p>
+          <p>• Backup & Recovery</p>
+          <p>• User & Permission Management</p>
+        </div>
+      </div>
+
+      <!-- AWS -->
+      <div class="skill-card" data-skill="aws">
+        <img src="img/aws.jpg" alt="AWS" class="skill-icon">
+        <h3>AWS</h3>
+        <div class="skill-details">
+          <p>• Infrastructure AWS</p>
+          <p>• Region</p>
+          <p>• Availability Zone & POP</p>
+          <p>• Cache Edge</p>
+          <p>• AWS Service</p>
+          <p>• Identity & Access Management </p>
+          <p>• VPC Service </p>
+        </div>
+      </div>
+
+      <!-- Web Development -->
+      <div class="skill-card" data-skill="web">
+        <img src="img/web.jpg" alt="HTML CSS JS" class="skill-icon">
+        <h3>Web Development</h3>
+        <div class="skill-details">
+          <p>• Basic HTML</p>
+          <p>• Basic CSS</p>
+          <p>• Basic JavaScript</p>
+        </div>
+      </div>
+
+      <!-- Cisco Packet Tracer -->
+      <div class="skill-card" data-skill="cisco">
+        <img src="img/cisco.jpg" alt="Cisco Packet Tracer" class="skill-icon">
+        <h3>Cisco Packet Tracer</h3>
+        <div class="skill-details">
+          <p>• Device Config (User/Privilege Mode)</p>
+          <p>• VLAN & Trunking</p>
+          <p>• STP, EtherChannel, Secure Remote Access</p>
+          <p>• Inter-VLAN Routing & Dynamic Routing (OSPF, EIGRP)</p>
+          <p>• DHCP Server & Relay</p>
+          <p>• ACL (Filtering & Security)</p>
+          <p>• NAT (Static, Dynamic, Port Forwarding)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL ZOOM (SESUAI GAMBAR YANG KAMU KIRIM) -->
+    <div id="skillModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3 id="modalTitle" class="modal-title">Skill Detail</h3>
+        <div id="modalContent" class="modal-points">
+          <!-- Isi akan diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 ahmadluthfanwijayana. all rights reversed</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Ambil semua card
+    const cards = document.querySelectorAll('.skill-card');
+
+    // Ambil modal
+    const modal = document.getElementById('skillModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.querySelector('.close');
+
+    // Event listener untuk setiap card
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        // Ambil judul dari h3
+        const title = card.querySelector('h3').textContent;
+
+        // Ambil semua poin dari .skill-details
+        const details = card.querySelector('.skill-details');
+        const points = Array.from(details.querySelectorAll('p')).map(p => p.outerHTML).join('');
+
+        // Isi modal
+        modalTitle.textContent = title;
+        modalContent.innerHTML = points;
+
+        // Tampilkan modal
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Tutup modal saat klik X
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    // Tutup modal saat klik area gelap
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

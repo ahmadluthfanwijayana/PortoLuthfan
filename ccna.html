@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aguna Course - Sertifikat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="logo-box">
+  <span class="logo-text">Luthfan_Wj</span>
+</div>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="Beranda.html" class="nav-item">HOME</a>
+    <a href="ABOUTME.html" class="nav-item">ABOUT ME</a>
+    <a href="SKILS.html" class="nav-item">SKILLS</a>
+    <a href="CERTIFICATE.html" class="nav-item">CERTIFICATE</a>
+    <a href="CONTACT.html" class="nav-item">CONTACT</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <section class="page-header">
+      <h2>CCNA (Cisco Certified Network Associate)</h2>
+      <p>Sertifikat pelatihan jaringan komputer dari Cisco Networking Academy</p>
+    </section>
+
+    <!-- GALERI FOTO -->
+    <div class="gallery">
+      <div class="photo-grid">
+        <img src="img/ccna1.jpg" alt="Sertifikat Aguna 1" class="gallery-img" onclick="openModal(this)">
+        <img src="img/ccna2.jpg" alt="Sertifikat Aguna 1" class="gallery-img" onclick="openModal(this)">
+      </div>
+    </div>
+
+    <!-- TOMBOL BACK -->
+    <div class="back-button">
+      <a href="CERTIFICATE.html" class="btn btn-back">BACK</a>
+    </div>
+
+  </div>
+
+  <!-- MODAL ZOOM (POPUP) -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modal-image" src="" alt="Zoomed Certificate">
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+  <p>© 2025 ahmadluthfanwijayana.all rights reversed</p>
+</footer>
+
+  <!-- JS UNTUK MODAL ZOOM -->
+  <script>
+    // Fungsi buka modal
+    function openModal(img) {
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modal-image");
+      modal.style.display = "flex";
+      modalImg.src = img.src;
+    }
+
+    // Fungsi tutup modal
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      modal.style.display = "none";
+    }
+
+    // Tutup modal saat klik luar gambar
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
